@@ -21,7 +21,7 @@ key in the `Authorization` header.
 
    On Windows, set it as a user environment variable of the same name.
 3. Restart the editor so the MCP server picks the variable up.
-4. Verify with `list_categories`. It should return 37 categories. If it
+4. Verify with `list_categories`. It should return the list of categories. If it
    returns an authorisation error, the key was revoked: create a new one on
    the same page.
 

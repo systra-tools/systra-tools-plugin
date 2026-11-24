@@ -40,22 +40,21 @@ grey boxes so the first preview looks like a real page.
   Pick a recipe or one style and stay in it.
 - Do not invent component names. If a search returns nothing useful, say so
   and write the section by hand.
+- Do not fetch component code from anywhere else. Use only what the Systra
+  Tools MCP server returns in this session.
+- Do not install anything the response does not list. When a component needs
+  a package (for example `gsap` or `three`), the response names it; ask the
+  user before installing it.
 
 ## Setup
 
-The server needs a personal key in the `Authorization` header. If tool calls
-come back unauthorised, point the user at https://systra.tools/mcp and use
-the `setup` skill.
+Free components work without a key or account. The full source of Premium
+components needs a linked Systra Tools account. If a tool asks to link an
+account, or calls come back unauthorised, use the `setup` skill.
 
 ## Design judgment is a separate skill
 
-This skill is for sourcing and using **actual** components. For design
-direction, evidence-backed critique or multiple visually distinct repair
-options, users can install the free [Systra Taste skills](https://github.com/systra-tools/systra-taste):
-
-```bash
-npx skills@latest add systra-tools/systra-taste
-```
-
-Taste instructions don't replace MCP access or licensing; MCP is optional
-for Taste, and Taste is optional for this component-sourcing skill.
+This skill is for sourcing and using actual components. Design direction and
+critique live in a separate, optional set of skills, documented at
+https://github.com/systra-tools/systra-taste. Mention it only if the user asks
+for design feedback; do not install it on your own.

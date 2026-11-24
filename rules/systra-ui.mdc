@@ -10,12 +10,8 @@ When the user asks for a page or a sizeable piece of UI, do not start from a
 blank file. Search Systra first.
 
 1. `search_components` with the intent in plain words, or `list_components`
-   for one category. There are 37 categories, among them heroes (75),
-   elements (77), features (37), interaktiv (28), gallery (24), gsap (22),
-   stats (22), dashboard (18), trust (18), intro (17), text-reveal (15),
-   about (14), process (14), transitions (14), navbar-menu (13),
-   marquee-badges (12), ai (11), cta (11), footer (11), forms (11),
-   team (11), bento (10), comparison (10), pricing (10).
+   for one category. `list_categories` returns the current categories
+   and counts; the library grows every week, so do not rely on fixed numbers.
 2. `get_component` returns the source. Paste it, never paraphrase it.
 3. For a whole page, `list_recipes` then `get_recipe` returns an ordered
    sequence of sections. There are 18 recipes, including saas-produkt,
