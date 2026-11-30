@@ -18,7 +18,9 @@ single TSX file.
 Every component imports only react, framer-motion and lucide-react and
 respects reduced motion.
 
-The first six components in each category are free without an account or key.
+168 free components, the first six of every category. Browse and preview
+without an account, copy the code with a free account, no card. Through MCP
+they work without a key.
 Premium unlocks the complete source library and additional media. In Claude,
 Premium can use your Systra account sign-in; in coding editors you can use a
 personal MCP key from https://systra.tools/mcp?utm_source=github_repository&utm_medium=referral&utm_campaign=mcp_directory.
