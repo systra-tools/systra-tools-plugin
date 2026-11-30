@@ -19,11 +19,18 @@ Every component imports only react, framer-motion and lucide-react and
 respects reduced motion.
 
 The first six components in each category are free without an account or key.
-Premium unlocks the complete source library and additional media. In Claude,
-Premium can use your Systra account sign-in; in coding editors you can use a
+Premium unlocks the complete source library and additional media. In ChatGPT,
+Codex and Claude, use your Systra account sign-in when offered. Other coding editors may use a
 personal MCP key from https://systra.tools/mcp?utm_source=github_repository&utm_medium=referral&utm_campaign=mcp_directory.
 
 ## Install
+
+### ChatGPT and Codex
+
+Connect Systra Tools from the plugin directory. Free components are available
+without signing in. For Premium access, follow the account linking prompt and
+sign in with the Systra account that holds your Premium entitlement.
+No custom Authorization header is needed in the plugin package.
 
 ### Cursor
 
@@ -103,8 +110,8 @@ The key is optional. Without one, the agent can browse the full catalog and
 retrieve source for the first six components of each category. To unlock the
 full library in coding editors, create a Premium key at
 [systra.tools/mcp](https://systra.tools/mcp?utm_source=github_repository&utm_medium=referral&utm_campaign=mcp_directory) and set `SYSTRA_MCP_KEY`.
-Never commit your key. In Claude's connector you can sign in to your Systra
-account instead.
+Never commit your key. In ChatGPT, Codex or Claude, you can sign in to your
+Systra account through the supported OAuth connection flow instead.
 
 ## What the agent gets
 
@@ -115,7 +122,7 @@ account instead.
 | `get_component` | the full source |
 | `list_recipes`, `get_recipe` | an ordered page recipe |
 | `list_styles`, `get_style`, `get_component_styled` | the same component in a real brand's colours and fonts |
-| `list_images`, `search_images` | imagery with permanent URLs |
+| `list_images`, `search_images` | imagery with download URLs (save into your project) |
 | `list_posts`, `get_post` | social post templates |
 
 Prompts: `build_landing_page`, `find_section` and `restyle_component` run the

@@ -1,7 +1,7 @@
 {
   "name": "systra-tools",
   "description": "production-ready React + Tailwind sections and elements from a growing library your agent can search and pull in over MCP",
-  "version": "1.0.2",
+  "version": "1.0.4",
   "author": { "name": "Systra Studios", "url": "https://systra.tools" },
   "homepage": "https://systra.tools",
   "privacyPolicyUrl": "https://systra.tools/privacy",

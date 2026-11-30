@@ -25,6 +25,15 @@ key in the `Authorization` header.
    returns an authorisation error, the key was revoked: create a new one on
    the same page.
 
+## ChatGPT, Codex and Claude
+
+There is no key to copy. Free content works without signing in. For Premium,
+follow the Systra account linking prompt when offered; the user signs in and
+approves access on Systra. Only accounts with active Premium receive Premium
+source and media. If the connection stops working, reconnect through the
+host's plugin settings. Do not request passwords or personal API keys in the
+conversation.
+
 ## Configuration reference
 
 ```json

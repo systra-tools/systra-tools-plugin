@@ -30,8 +30,10 @@ websites. `get_component_styled` returns a component already in those
 colours and fonts, which is faster and more consistent than recolouring by
 hand.
 
-**Imagery.** `search_images` returns permanent URLs. Use them instead of
-grey boxes so the first preview looks like a real page.
+**Imagery.** `search_images` finds images by motif and returns a download
+URL for each. Save the files into the project's public folder and reference
+them from there, instead of grey boxes, so the first preview looks like a real
+page. Do not hotlink the URLs on a live site.
 
 ## What not to do
 
@@ -48,13 +50,14 @@ grey boxes so the first preview looks like a real page.
 
 ## Setup
 
-Free components work without a key or account. The full source of Premium
-components needs a linked Systra Tools account. If a tool asks to link an
-account, or calls come back unauthorised, use the `setup` skill.
+Free content requires no sign-in. To access Premium source and media in ChatGPT,
+Codex or Claude, the user can link an eligible Systra account when prompted. In
+coding editors, Premium uses a personal key. If access is not granted, offer
+free alternatives and use the `setup` skill as needed.
 
 ## Design judgment is a separate skill
 
-This skill is for sourcing and using actual components. Design direction and
-critique live in a separate, optional set of skills, documented at
-https://github.com/systra-tools/systra-taste. Mention it only if the user asks
-for design feedback; do not install it on your own.
+This skill is for sourcing and using **actual** components. For design
+direction or critique, the separate Systra Taste skills are described at
+https://systra.tools/mcp. Do not install anything on the user's behalf; if the
+user wants them, point to that page and let them install it themselves.

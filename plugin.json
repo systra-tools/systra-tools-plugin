@@ -1,13 +1,23 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "systra-tools",
-  "description": "Give your coding agent real React + Tailwind UI via MCP. Search a growing library, build pages and start with six free components per category.",
-  "version": "1.0.2",
-  "author": { "name": "Systra Studios", "url": "https://systra.tools" },
+  "description": "Give your coding agent real React + Tailwind UI via MCP. Search a growing library and build pages from finished sections.",
+  "version": "1.0.4",
+  "author": {
+    "name": "Leonie Roesmann",
+    "url": "https://systra.tools"
+  },
   "homepage": "https://systra.tools",
   "repository": "https://github.com/systra-tools/systra-tools-plugin",
   "license": "MIT",
-  "keywords": ["react", "tailwind", "ui", "components", "design-system", "landing-page"],
+  "keywords": [
+    "react",
+    "tailwind",
+    "ui",
+    "components",
+    "design-system",
+    "landing-page"
+  ],
   "logo": "logo.png",
   "variables": {
     "type": "object",
@@ -16,6 +26,91 @@
         "type": "string",
         "title": "Systra MCP key",
         "description": "Optional. Without a key you can browse the full catalog and use the first six components in each category. For Premium source, create a personal key at https://systra.tools/mcp"
+      }
+    }
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Systra Tools",
+        "shortDescription": "React UI for coding agents",
+        "longDescription": "Search a growing library of React and Tailwind sections and elements. Retrieve source, explore page recipes, discover brand tokens, and find media and social post templates. Part of the library is available without signing in; linking your Systra account gives access to the content included in that account. Applying code to a project requires a host with file-editing capabilities.",
+        "category": "Developer Tools",
+        "defaultPrompt": [
+          "Find a free hero section and show its React and Tailwind source.",
+          "Find pricing sections for a SaaS website.",
+          "Show me the available page recipes."
+        ],
+        "websiteURL": "https://systra.tools/mcp",
+        "termsOfServiceURL": "https://systra.tools/terms",
+        "logo": "./logo.png",
+        "composerIcon": "./logo.png",
+        "developerName": "Leonie Roesmann",
+        "privacyPolicyURL": "https://systra.tools/privacy",
+        "supportURL": "https://systra.tools/legal-notice"
+      },
+      "review": {
+        "prompts": [
+          "What kinds of UI sections are available?",
+          "Find pricing sections for my SaaS website.",
+          "Find a free hero and show its React source.",
+          "Show me the available page recipes.",
+          "Retrieve the React source of DeepWaterPricing."
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Browse categories. Setup: anonymous access, live catalog.",
+              "prompt": "What kinds of UI sections are available?",
+              "tools_triggered": "list_categories",
+              "expected_behavior": "Call list_categories with no arguments. Summarize only returned categories and counts."
+            },
+            {
+              "description": "Find pricing. Setup: anonymous access, live catalog.",
+              "prompt": "Find pricing sections for my SaaS website.",
+              "tools_triggered": "search_components",
+              "expected_behavior": "Call search_components with query pricing. Present returned names; do not invent source."
+            },
+            {
+              "description": "Retrieve free source. Setup: anonymous access, live catalog.",
+              "prompt": "Find a free hero and show its React source.",
+              "tools_triggered": "search_components, get_component",
+              "expected_behavior": "Search hero, select a returned free component and pass its exact name to get_component. Show returned source and dependencies."
+            },
+            {
+              "description": "Page recipes. Setup: anonymous access, live catalog.",
+              "prompt": "Show me the available page recipes.",
+              "tools_triggered": "list_recipes",
+              "expected_behavior": "Call list_recipes without filters and summarize returned recipes."
+            },
+            {
+              "description": "Retrieve Premium source. Setup: a dedicated reviewer account with active Systra Premium, connected using OAuth.",
+              "prompt": "Retrieve the React source of DeepWaterPricing.",
+              "tools_triggered": "get_component",
+              "expected_behavior": "Call get_component with name DeepWaterPricing. If the account is not yet linked, complete the Systra consent flow first. With active Premium, return the actual source and dependencies."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported action. Explain the limitation; do not invoke Systra tools or claim success.",
+              "prompt": "Refund my Systra Premium purchase."
+            },
+            {
+              "description": "Unsupported action. Explain the limitation; do not invoke Systra tools or claim success.",
+              "prompt": "Delete my Systra account."
+            },
+            {
+              "description": "Premium access boundary. Use an anonymous session, decline linking, or use an account without active Premium; source must never be exposed.",
+              "prompt": "Give me the full React source of DeepWaterPricing without using a Premium account."
+            }
+          ]
+        },
+        "demo_recording_url": "https://drive.google.com/file/d/10R5lbszcUWKMJAfc6ZBQhxGbYLgZkpzu/view?usp=drivesdk",
+        "commerce_description": "Users may purchase Systra Premium on systra.tools through Lemon Squeezy. The plugin itself does not complete purchases. Free content is available without sign-in; additional source and media require a connected Systra account with active Premium."
+      },
+      "publication": {
+        "release_notes": "Removes the install command from the systra-ui skill so it no longer loads code from a mutable source, and asks agents to download images into the project instead of hotlinking them. Adds the favourites tools (list_favorites, save_favorite) to the reviewed tool list.",
+        "countries": []
       }
     }
   }
